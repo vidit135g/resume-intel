@@ -1,0 +1,9 @@
+John Doe
+Software Engineer
+Email: john.doe@example.com
+Experience:
+- Software Engineer at Acme Corp (2020 - Present)
+  Developed web applications using React and Node.js.
+- Intern at Tech Start (2019)
+  Built features using JavaScript.
+Skills: React, Node.js, JavaScript, HTML, CSS

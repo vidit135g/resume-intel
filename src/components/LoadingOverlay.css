@@ -1,0 +1,120 @@
+.loading-overlay-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  animation: fadeIn var(--transition-normal) ease;
+}
+
+.loading-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  text-align: center;
+}
+
+.node-network-container {
+  margin-bottom: var(--space-8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.node-network-svg {
+  overflow: visible;
+}
+
+@keyframes line-pulse {
+  from {
+    stroke-dashoffset: 20;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes node-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.network-node.active circle {
+  animation: node-pulse 2s infinite ease-in-out;
+}
+
+.loading-step {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+  min-height: 28px;
+}
+
+.loading-substep {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.loading-bar-container {
+  width: 100%;
+  max-width: 400px;
+  margin-top: var(--space-6);
+}
+
+.loading-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.loading-bar-fill {
+  height: 100%;
+  background: var(--gradient-accent);
+  border-radius: var(--radius-full);
+  transition: width var(--transition-slow) var(--ease-out-expo);
+  box-shadow: 0 0 10px rgba(74, 96, 209, 0.3);
+}
+
+/* Error state */
+.loading-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8);
+  min-height: 50vh;
+  justify-content: center;
+}
+
+.loading-error-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--error-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--error);
+}
+
+.loading-error-title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.loading-error-message {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  max-width: 400px;
+  text-align: center;
+  line-height: var(--leading-relaxed);
+}

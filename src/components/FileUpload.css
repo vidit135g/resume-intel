@@ -1,0 +1,128 @@
+/* FileUpload.css */
+.file-upload {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.file-upload-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-10) var(--space-6);
+  border: 2px dashed var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  cursor: pointer;
+  transition: all var(--transition-normal) var(--ease-out-expo);
+  text-align: center;
+  min-height: 200px;
+  flex: 1;
+}
+
+.file-upload-zone:hover {
+  border-color: var(--accent-indigo);
+  background: rgba(74, 96, 209, 0.02);
+}
+
+.file-upload-zone.dragover {
+  border-color: var(--accent-indigo);
+  background: rgba(74, 96, 209, 0.05);
+  box-shadow: 0 0 30px rgba(74, 96, 209, 0.08);
+  transform: scale(1.01);
+}
+
+.file-upload-zone.has-file {
+  border-color: var(--success);
+  background: var(--success-bg);
+  border-style: solid;
+}
+
+.file-upload-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elevated);
+  color: var(--accent-indigo);
+  transition: all var(--transition-normal) ease;
+}
+
+.file-upload-zone:hover .file-upload-icon,
+.file-upload-zone.dragover .file-upload-icon {
+  background: rgba(74, 96, 209, 0.1);
+  transform: scale(1.05);
+}
+
+.file-upload-zone.has-file .file-upload-icon {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.file-upload-text {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+.file-upload-text strong {
+  color: var(--accent-indigo);
+}
+
+.file-upload-formats {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+.file-upload-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.file-upload-info-details {
+  flex: 1;
+  text-align: left;
+}
+
+.file-upload-info-name {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--success);
+}
+
+.file-upload-info-size {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+.file-upload-remove {
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast) ease;
+}
+
+.file-upload-remove:hover {
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+.file-upload-hidden {
+  display: none;
+}
+
+.file-upload-zone.scanning {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--accent-deep);
+  box-shadow: 0 0 20px rgba(217, 70, 239, 0.15);
+}
